@@ -16,6 +16,7 @@ on:
 
 env:
   PROJECT_TYPE: KEXT
+  JOB_TYPE: BUILD
 
 permissions:
   contents: read
