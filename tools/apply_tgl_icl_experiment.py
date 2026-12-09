@@ -13,42 +13,50 @@ WEG = ROOT / 'upstream' / 'WhateverGreen'
 IGFX = WEG / 'WhateverGreen' / 'kern_igfx.cpp'
 MODEL = WEG / 'WhateverGreen' / 'kern_model.cpp'
 
-OLD_IGFX = '''\t\tcase CPUInfo::CpuGeneration::IceLake:
-\t\t\tsupportsGuCFirmware = true;
-\t\t\tcurrentGraphics = &kextIntelICL;
-\t\t\tcurrentFramebuffer = &kextIntelICLLPFb;
-\t\t\tcurrentFramebufferOpt = &kextIntelICLHPFb;
-\t\t\tmodDVMTCalcFix.available = true;
-\t\t\tbreak;
-\t\tcase CPUInfo::CpuGeneration::CometLake:'''.replace('\\t', '\\t')
+OLD_IGFX = (
+    "\t\tcase CPUInfo::CpuGeneration::IceLake:\n"
+    "\t\t\tsupportsGuCFirmware = true;\n"
+    "\t\t\tcurrentGraphics = &kextIntelICL;\n"
+    "\t\t\tcurrentFramebuffer = &kextIntelICLLPFb;\n"
+    "\t\t\tcurrentFramebufferOpt = &kextIntelICLHPFb;\n"
+    "\t\t\tmodDVMTCalcFix.available = true;\n"
+    "\t\t\tbreak;\n"
+    "\t\tcase CPUInfo::CpuGeneration::CometLake:"
+)
 
-NEW_IGFX = '''\t\tcase CPUInfo::CpuGeneration::IceLake:
-\t\t\tsupportsGuCFirmware = true;
-\t\t\tcurrentGraphics = &kextIntelICL;
-\t\t\tcurrentFramebuffer = &kextIntelICLLPFb;
-\t\t\tcurrentFramebufferOpt = &kextIntelICLHPFb;
-\t\t\tmodDVMTCalcFix.available = true;
-\t\t\tbreak;
-\t\tcase CPUInfo::CpuGeneration::TigerLake:
-\t\t\t// EXPERIMENTAL ONLY: reuse the Ice Lake-LP driver path.
-\t\t\t// This may load a framebuffer, but does not implement the Tiger Lake
-\t\t\t// accelerator backend and must not be treated as QE/CI/Metal support.
-\t\t\tsupportsGuCFirmware = true;
-\t\t\tcurrentGraphics = &kextIntelICL;
-\t\t\tcurrentFramebuffer = &kextIntelICLLPFb;
-\t\t\tcurrentFramebufferOpt = &kextIntelICLHPFb;
-\t\t\tmodDVMTCalcFix.available = true;
-\t\t\tbreak;
-\t\tcase CPUInfo::CpuGeneration::CometLake:'''.replace('\\t', '\\t')
+NEW_IGFX = (
+    "\t\tcase CPUInfo::CpuGeneration::IceLake:\n"
+    "\t\t\tsupportsGuCFirmware = true;\n"
+    "\t\t\tcurrentGraphics = &kextIntelICL;\n"
+    "\t\t\tcurrentFramebuffer = &kextIntelICLLPFb;\n"
+    "\t\t\tcurrentFramebufferOpt = &kextIntelICLHPFb;\n"
+    "\t\t\tmodDVMTCalcFix.available = true;\n"
+    "\t\t\tbreak;\n"
+    "\t\tcase CPUInfo::CpuGeneration::TigerLake:\n"
+    "\t\t\t// EXPERIMENTAL ONLY: reuse the Ice Lake-LP driver path.\n"
+    "\t\t\t// This may load a framebuffer, but does not implement the Tiger Lake\n"
+    "\t\t\t// accelerator backend and must not be treated as QE/CI/Metal support.\n"
+    "\t\t\tsupportsGuCFirmware = true;\n"
+    "\t\t\tcurrentGraphics = &kextIntelICL;\n"
+    "\t\t\tcurrentFramebuffer = &kextIntelICLLPFb;\n"
+    "\t\t\tcurrentFramebufferOpt = &kextIntelICLHPFb;\n"
+    "\t\t\tmodDVMTCalcFix.available = true;\n"
+    "\t\t\tbreak;\n"
+    "\t\tcase CPUInfo::CpuGeneration::CometLake:"
+)
 
-OLD_MODEL = '''\t{ 0x8A5C, 0x0000, "Intel Iris Plus Graphics" },
-\t// Reserved/unused/generic Ice Lake },'''.replace('\\t', '\\t')
+OLD_MODEL = (
+    "\t{ 0x8A5C, 0x0000, \"Intel Iris Plus Graphics\" },\n"
+    "\t// Reserved/unused/generic Ice Lake },"
+)
 
-NEW_MODEL = '''\t{ 0x8A5C, 0x0000, "Intel Iris Plus Graphics" },
-\t// Experimental Tiger Lake-U mapping for the ICLLP compatibility test.
-\t// This model spoof is not native Tiger Lake accelerator support.
-\t{ 0x9A78, 0x8A5A, "Intel Iris Xe Graphics" },
-\t// Reserved/unused/generic Ice Lake },'''.replace('\\t', '\\t')
+NEW_MODEL = (
+    "\t{ 0x8A5C, 0x0000, \"Intel Iris Plus Graphics\" },\n"
+    "\t// Experimental Tiger Lake-U mapping for the ICLLP compatibility test.\n"
+    "\t// This model spoof is not native Tiger Lake accelerator support.\n"
+    "\t{ 0x9A78, 0x8A5A, \"Intel Iris Xe Graphics\" },\n"
+    "\t// Reserved/unused/generic Ice Lake },"
+)
 
 def patch(path: Path, old: str, new: str, label: str, check_only: bool) -> None:
     if not path.is_file():
