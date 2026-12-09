@@ -18,7 +18,7 @@ KEXTS_HPP = WEG / "kern_igfx_kexts.hpp"
 PATCHES = [
     (
         KEXTS_CPP,
-        'static const char *pathIntelICLHPFb { "/System/Library/Extensions/AppleIntelICLHPGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelICLHPGraphicsFramebuffer" };',
+        'static const char *pathIntelICLHPFb[] { "/System/Library/Extensions/AppleIntelICLHPGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelICLHPGraphicsFramebuffer" };',
         'static const char *pathIntelICLHPFb { "/System/Library/Extensions/AppleIntelICLHPGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelICLHPGraphicsFramebuffer" };\n'
         'static const char *pathIntelTGL { "/System/Library/Extensions/AppleIntelTGLGraphics.kext/Contents/MacOS/AppleIntelTGLGraphics" };\n'
         'static const char *pathIntelTGLFb { "/System/Library/Extensions/AppleIntelTGLGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelTGLGraphicsFramebuffer" };',
