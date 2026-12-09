@@ -1,0 +1,60 @@
+name: WEG Baseline Build
+
+on:
+  push:
+    branches:
+      - experimental/tiger-lake-9a78
+    paths:
+      - ".github/workflows/weg-baseline.yml"
+      - "upstream/WhateverGreen"
+      - ".gitmodules"
+  pull_request:
+    branches:
+      - experimental/tiger-lake-9a78
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build upstream WhateverGreen baseline
+    runs-on: macos-latest
+    steps:
+      - name: Checkout experimental repository and pinned upstream source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Checkout MacKernelSDK
+        uses: actions/checkout@v4
+        with:
+          repository: acidanthera/MacKernelSDK
+          path: upstream/WhateverGreen/MacKernelSDK
+
+      - name: CI Bootstrap
+        working-directory: upstream/WhateverGreen
+        run: |
+          src=$(/usr/bin/curl -Lfs https://raw.githubusercontent.com/acidanthera/ocbuild/master/ci-bootstrap.sh)
+          eval "$src"
+
+      - name: Lilu Bootstrap
+        working-directory: upstream/WhateverGreen
+        run: |
+          src=$(/usr/bin/curl -Lfs https://raw.githubusercontent.com/acidanthera/Lilu/master/Lilu/Scripts/bootstrap.sh)
+          eval "$src"
+
+      - name: Build Debug
+        working-directory: upstream/WhateverGreen
+        run: xcodebuild -jobs 1 -configuration Debug
+
+      - name: Build Release
+        working-directory: upstream/WhateverGreen
+        run: xcodebuild -jobs 1 -configuration Release
+
+      - name: Upload baseline artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatevergreen-upstream-baseline
+          path: upstream/WhateverGreen/build/*/*.zip
+          if-no-files-found: error
