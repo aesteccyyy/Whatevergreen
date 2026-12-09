@@ -29,6 +29,13 @@ The GitHub Actions workflow WEG NUC ICLLP Experimental Build:
 
 The build output is a research artifact, not a release. It has not been hardware-qualified on the NUC.
 
+### Build result (2026-12-09)
+- GitHub Actions run: https://github.com/aesteccyyy/Whatevergreen/actions/runs/48294020191
+- Result: success; patch application, Debug build, Release build, and artifact upload all passed.
+- Kext bundle: as.vit9696.WhateverGreen, version 1.7.2, x86_64.
+- Artifact: WEG-NUC11PAHi3-ICLLP-EXPERIMENTAL. It contains the upstream Debug and Release ZIPs.
+- The separately packaged Release kext includes a README with test restrictions. Compilation success does not establish GPU acceleration.
+
 ## Safe test procedure
 1. Keep the working EFI and a bootable USB backup untouched.
 2. Test on a separate USB EFI copy only.
