@@ -19,6 +19,14 @@ WhateverGreen provides GPU patches; it does not independently provide Apple's mi
 
 WhateverXe is a separate Lilu plugin derived from WhateverGreen, with additional Tiger Lake support code and a separate Apple graphics compatibility/package component. Porting only a few snippets is not equivalent to porting its implementation.
 
+## Current source experiment (not an acceleration release)
+
+The branch `experimental/tgl-native-weg-port` now contains a **fail-closed native Tiger Lake driver handoff experiment** in `tools/apply_tgl_native_handoff.py`.
+
+It adds Apple TGL graphics/framebuffer kext descriptors to the WEG source and selects them only for the physical Intel PCI ID `8086:9A78` when the explicit boot argument `-igfxtgl-native` is present. It deliberately skips WEG's Ice Lake framebuffer/submodule patch dispatch for Tiger Lake. It does **not** spoof `device-id`, inject an ICL platform ID, or pretend that framebuffer/VRAM detection equals QE/CI.
+
+**Important:** this is only a safe driver-handoff foundation. It does not yet port WhateverXe's Tiger Lake accelerator/MMIO/GT/memory/scheduler/recovery backend. It is not expected to deliver QE/CI or Metal acceleration by itself, and no EFI should be labelled working from this change. The dedicated GitHub Actions build is the compile gate; NUC hardware tests remain a separate gate.
+
 ## Development documents
 - [Upstream audit for Tiger Lake 9A78](docs/UPSTREAM_AUDIT_TIGER_LAKE_9A78.md)
 - [Tiger Lake porting plan](docs/PORTING_PLAN_TIGER_LAKE_9A78.md)
