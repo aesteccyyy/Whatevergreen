@@ -1,0 +1,3 @@
+[submodule "upstream/WhateverGreen"]
+	path = upstream/WhateverGreen
+	url = https://github.com/acidanthera/WhateverGreen.git
