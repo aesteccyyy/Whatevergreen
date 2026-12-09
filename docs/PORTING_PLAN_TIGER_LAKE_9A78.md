@@ -59,9 +59,9 @@ The user's previous logs showed `IOAccelEventMachineFast2::checkGPUProgress()` h
 - [x] WEX 9A78 selection, TGL modules, tests, and Compat source inspected.
 - [x] InsanelyMac ICLLP experiment audited; its framebuffer/VRAM success but acceleration failure documented.
 - [x] Upstream WEG source pinned as a submodule at `17a78749cde13c9fbb4151a6b217266f8c14a478`.
-- [ ] WEG baseline compiled on macOS/Xcode (macOS CI workflow added; run not yet observed).
-- [ ] TGL-specific source port implemented.
-- [ ] CPU regression suite passes.
+- [x] Experimental WEG source compiled on macOS/Xcode: Debug and Release builds passed in GitHub Actions run 48294020191 (WhateverGreen 1.7.2).
+- [x] Historical ICLLP-on-Tiger-Lake experiment implemented for 9A78 only (not a native TGL accelerator backend).
+- [ ] Dedicated regression tests for the ICLLP-on-TGL source patch added and passed.
 - [ ] Compatibility component built and exact donor ABI verified.
 - [ ] NUC11PAHi3 hardware qualification passes.
 
