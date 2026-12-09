@@ -1,0 +1,71 @@
+name: WEG NUC ICLLP Experimental Build
+
+on:
+  push:
+    branches:
+      - experimental/tiger-lake-9a78
+    paths:
+      - '.github/workflows/weg-nuc-tgl.yml'
+      - 'tools/apply_tgl_icl_experiment.py'
+      - 'upstream/WhateverGreen'
+      - '.gitmodules'
+  pull_request:
+    branches:
+      - experimental/tiger-lake-9a78
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build experimental WEG kext
+    runs-on: macos-latest
+    steps:
+      - name: Checkout branch and pinned upstream
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Check pinned upstream revision
+        working-directory: upstream/WhateverGreen
+        run: test "$(git rev-parse HEAD)" = "17a78749cde13c9fbb4151a6b217266f8c14a478"
+
+      - name: Apply 9A78 ICLLP experiment
+        run: python3 tools/apply_tgl_icl_experiment.py
+
+      - name: Validate patch is idempotent
+        run: python3 tools/apply_tgl_icl_experiment.py
+
+      - name: Checkout MacKernelSDK
+        uses: actions/checkout@v4
+        with:
+          repository: acidanthera/MacKernelSDK
+          path: upstream/WhateverGreen/MacKernelSDK
+
+      - name: CI Bootstrap
+        working-directory: upstream/WhateverGreen
+        run: |
+          src=$(/usr/bin/curl -Lfs https://raw.githubusercontent.com/acidanthera/ocbuild/master/ci-bootstrap.sh)
+          eval "$src"
+
+      - name: Lilu Bootstrap
+        working-directory: upstream/WhateverGreen
+        run: |
+          src=$(/usr/bin/curl -Lfs https://raw.githubusercontent.com/acidanthera/Lilu/master/Lilu/Scripts/bootstrap.sh)
+          eval "$src"
+
+      - name: Build Debug
+        working-directory: upstream/WhateverGreen
+        run: xcodebuild -jobs 1 -configuration Debug
+
+      - name: Build Release
+        working-directory: upstream/WhateverGreen
+        run: xcodebuild -jobs 1 -configuration Release
+
+      - name: Upload experimental artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WEG-NUC11PAHi3-ICLLP-EXPERIMENTAL
+          path: upstream/WhateverGreen/build/*/*.zip
+          if-no-files-found: error
