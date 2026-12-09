@@ -51,8 +51,8 @@ The user's previous logs showed `IOAccelEventMachineFast2::checkGPUProgress()` h
 - [x] Repository scope and upstream audit committed.
 - [x] WEG source dispatch and kext registry inspected.
 - [x] WEX 9A78 selection, TGL modules, tests, and Compat source inspected.
-- [ ] Full upstream WEG source vendored/pinned.
-- [ ] WEG baseline compiled on macOS/Xcode.
+- [x] Upstream WEG source pinned as a submodule at `17a78749cde13c9fbb4151a6b217266f8c14a478`.
+- [ ] WEG baseline compiled on macOS/Xcode (macOS CI workflow added; run not yet observed).
 - [ ] TGL-specific source port implemented.
 - [ ] CPU regression suite passes.
 - [ ] Compatibility component built and exact donor ABI verified.
