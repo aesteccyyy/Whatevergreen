@@ -19,6 +19,11 @@ WhateverGreen provides GPU patches; it does not independently provide Apple's mi
 
 WhateverXe is a separate Lilu plugin derived from WhateverGreen, with additional Tiger Lake support code and a separate Apple graphics compatibility/package component. Porting only a few snippets is not equivalent to porting its implementation.
 
+## Development documents
+- [Upstream audit for Tiger Lake 9A78](docs/UPSTREAM_AUDIT_TIGER_LAKE_9A78.md)
+- [Tiger Lake porting plan](docs/PORTING_PLAN_TIGER_LAKE_9A78.md)
+- [Development scope](docs/DEVELOPMENT_SCOPE.md)
+
 ## Development rules
 1. Keep all experiments on a dedicated branch. Do not replace upstream or default-branch code without review.
 2. Preserve upstream copyright and BSD-3-Clause license notices.
