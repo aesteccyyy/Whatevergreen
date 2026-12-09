@@ -22,6 +22,7 @@ WhateverXe is a separate Lilu plugin derived from WhateverGreen, with additional
 ## Development documents
 - [Upstream audit for Tiger Lake 9A78](docs/UPSTREAM_AUDIT_TIGER_LAKE_9A78.md)
 - [Tiger Lake porting plan](docs/PORTING_PLAN_TIGER_LAKE_9A78.md)
+- [InsanelyMac ICLLP experiment analysis](docs/REFERENCE_ANALYSIS_INSANELYMAC_358305.md)
 - [Development scope](docs/DEVELOPMENT_SCOPE.md)
 
 ## Development rules
