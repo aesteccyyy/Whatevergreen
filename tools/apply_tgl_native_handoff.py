@@ -56,9 +56,17 @@ PATCHES = [
         "\tauto cpuGeneration = BaseDeviceInfo::get().cpuGeneration;\n\n\tif (info->videoBuiltin && !gPlatformGraphicsSupported) {",
         "\tauto cpuGeneration = BaseDeviceInfo::get().cpuGeneration;\n\n"
         "\t// The ICLLP framebuffer table and generic WEG submodules are not a TGL backend.\n"
-        "\t// Keep Apple's native TGL kexts available, but do not apply ICL/legacy patches.\n"
+        "\t// Restrict this first experiment to the NUC's physical 8086:9A78 GPU and opt-in boot arg.\n"
         "\tif (cpuGeneration == CPUInfo::CpuGeneration::TigerLake) {\n"
-        "\t\tSYSLOG(\"igfx\", \"Tiger Lake native-driver handoff selected; WEG TGL acceleration backend is not ported yet\");\n"
+        "\t\tauto gpu = OSDynamicCast(IOPCIDevice, info->videoBuiltin);\n"
+        "\t\tconst bool targetGPU = gpu && gpu->configRead16(0) == 0x8086 && gpu->configRead16(2) == 0x9A78;\n"
+        "\t\tif (!targetGPU || !checkKernelArgument(\"-igfxtgl-native\")) {\n"
+        "\t\t\tSYSLOG(\"igfx\", \"Tiger Lake native handoff is disabled (requires physical 8086:9A78 and -igfxtgl-native)\");\n"
+        "\t\t\tif (currentGraphics) currentGraphics->switchOff();\n"
+        "\t\t\tif (currentFramebuffer) currentFramebuffer->switchOff();\n"
+        "\t\t\treturn;\n"
+        "\t\t}\n"
+        "\t\tSYSLOG(\"igfx\", \"Tiger Lake native-driver handoff selected for physical 8086:9A78; accelerator backend still pending\");\n"
         "\t\treturn;\n"
         "\t}\n\n\tif (info->videoBuiltin && !gPlatformGraphicsSupported) {",
         "Fail closed before applying non-TGL framebuffer patches",
